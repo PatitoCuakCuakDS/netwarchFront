@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane prefHeight="650.0" prefWidth="950.0" style="-fx-background-color: #221e1e;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.controllers.AdminController">
+
+    <!-- BARRA SUPERIOR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="30.0" styleClass="navbar">
+            <padding>
+                <Insets top="10.0" left="20.0" right="20.0" bottom="10.0" />
+            </padding>
+            <children>
+                <Button fx:id="btnSalir" mnemonicParsing="false" text="Salir" style="-fx-background-color: transparent; -fx-text-fill: #221e1e; -fx-font-size: 14px; -fx-cursor: hand; -fx-font-weight: bold;" />
+                <Button fx:id="btnDashboard" mnemonicParsing="false" text="Dashboard" styleClass="navbar-btn" />
+                <Button fx:id="btnRetos" mnemonicParsing="false" text="Retos" styleClass="navbar-btn" />
+                <Button fx:id="btnExplicaciones" mnemonicParsing="false" text="Explicaciones" styleClass="navbar-btn" />
+                <HBox HBox.hgrow="ALWAYS" alignment="CENTER">
+                    <Label text="NETWATCH" styleClass="titulo-app" />
+                </HBox>
+                <Label fx:id="labelUsuario" text="nombre de usuario" styleClass="label-normal" />
+                <Circle fx:id="avatarCircle" radius="22.0" style="-fx-fill: #22D3EE;" />
+            </children>
+        </HBox>
+    </top>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <BorderPane style="-fx-background-color: #221e1e;">
+
+            <!-- PANEL LATERAL -->
+            <left>
+                <VBox prefWidth="200.0" spacing="15.0" style="-fx-background-color: #2D3748;">
+                    <padding>
+                        <Insets top="30.0" left="15.0" right="15.0" bottom="30.0" />
+                    </padding>
+                    <children>
+                        <Label text="PANEL ADMIN" styleClass="label-subtitulo" />
+                        <Separator styleClass="separator" />
+                        <Button fx:id="btnVerRetos" mnemonicParsing="false" prefWidth="170.0" prefHeight="40.0" text="⚔  Gestionar retos" styleClass="btn-primario" />
+                        <Button fx:id="btnVerEstadisticas" mnemonicParsing="false" prefWidth="170.0" prefHeight="40.0" text="📊  Estadísticas" styleClass="btn-secundario" />
+                        <VBox VBox.vgrow="ALWAYS" />
+                        <Button fx:id="btnNuevoReto" mnemonicParsing="false" prefWidth="170.0" prefHeight="40.0" text="＋  Nuevo reto" styleClass="btn-exito" />
+                    </children>
+                </VBox>
+            </left>
+
+            <!-- CONTENIDO -->
+            <center>
+                <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+                    <content>
+                        <VBox spacing="25.0" style="-fx-background-color: #221e1e;">
+                            <padding>
+                                <Insets top="30.0" left="30.0" right="30.0" bottom="30.0" />
+                            </padding>
+                            <children>
+
+                                <!-- ESTADÍSTICAS GLOBALES -->
+                                <Label text="Estadísticas globales" styleClass="label-titulo" />
+
+                                <HBox spacing="20.0">
+                                    <children>
+
+                                        <VBox prefWidth="160.0" spacing="5.0" styleClass="tarjeta">
+                                            <padding>
+                                                <Insets top="15.0" left="15.0" right="15.0" bottom="15.0" />
+                                            </padding>
+                                            <Label text="USUARIOS" styleClass="label-subtitulo" />
+                                            <Label fx:id="labelTotalUsuarios" text="0" styleClass="label-titulo" style="-fx-font-size: 28px;" />
+                                        </VBox>
+
+                                        <VBox prefWidth="160.0" spacing="5.0" styleClass="tarjeta">
+                                            <padding>
+                                                <Insets top="15.0" left="15.0" right="15.0" bottom="15.0" />
+                                            </padding>
+                                            <Label text="RETOS ACTIVOS" styleClass="label-subtitulo" />
+                                            <Label fx:id="labelTotalRetos" text="0" styleClass="label-titulo" style="-fx-font-size: 28px;" />
+                                        </VBox>
+
+                                        <VBox prefWidth="160.0" spacing="5.0" styleClass="tarjeta">
+                                            <padding>
+                                                <Insets top="15.0" left="15.0" right="15.0" bottom="15.0" />
+                                            </padding>
+                                            <Label text="INTENTOS TOTALES" styleClass="label-subtitulo" />
+                                            <Label fx:id="labelTotalIntentos" text="0" styleClass="label-titulo" style="-fx-font-size: 28px;" />
+                                        </VBox>
+
+                                    </children>
+                                </HBox>
+
+                                <Separator styleClass="separator" />
+
+                                <!-- TABLA DE RETOS -->
+                                <Label text="Gestión de retos" styleClass="label-titulo" />
+
+                                <TableView fx:id="tablaRetos" prefHeight="300.0" styleClass="table-view">
+                                    <columns>
+                                        <TableColumn fx:id="colId" text="ID" prefWidth="50.0" />
+                                        <TableColumn fx:id="colTitulo" text="Título" prefWidth="200.0" />
+                                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100.0" />
+                                        <TableColumn fx:id="colActivo" text="Activo" prefWidth="80.0" />
+                                        <TableColumn fx:id="colAcciones" text="Acciones" prefWidth="200.0" />
+                                    </columns>
+                                </TableView>
+
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </center>
+
+        </BorderPane>
+    </center>
+
+</BorderPane>

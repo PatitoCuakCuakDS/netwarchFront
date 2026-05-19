@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane prefHeight="650.0" prefWidth="950.0" style="-fx-background-color: #221e1e;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.controllers.DashboardController">
+
+    <!-- BARRA SUPERIOR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="30.0" styleClass="navbar">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+            <children>
+                <Button fx:id="btnSalir" mnemonicParsing="false" text="Salir" style="-fx-background-color: transparent; -fx-text-fill: #221e1e; -fx-font-size: 14px; -fx-cursor: hand; -fx-font-weight: bold;" />
+                <Button fx:id="btnRetos" mnemonicParsing="false" text="Retos" styleClass="navbar-btn" />
+                <Button fx:id="btnExplicaciones" mnemonicParsing="false" text="Explicaciones" styleClass="navbar-btn" />
+                <Button fx:id="btnAdmin" mnemonicParsing="false" text="Admin" styleClass="navbar-btn" visible="false" />
+                <HBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <Label text="NETWATCH" styleClass="titulo-app" />
+                </HBox>
+                <Label fx:id="labelUsuario" text="nombre de usuario" styleClass="label-normal" />
+                <Circle fx:id="avatarCircle" radius="22.0" style="-fx-fill: #22D3EE;" />
+            </children>
+        </HBox>
+    </top>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <content>
+                <VBox spacing="25.0" style="-fx-background-color: #221e1e;">
+                    <padding>
+                        <Insets bottom="30.0" left="50.0" right="50.0" top="30.0" />
+                    </padding>
+                    <children>
+
+                        <!-- BIENVENIDA -->
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Bienvenido de nuevo," styleClass="label-subtitulo" />
+                            <Label fx:id="labelUsuarioBienvenida" text="Usuario" styleClass="label-titulo" />
+                        </HBox>
+
+                        <!-- TARJETAS DE ESTADÍSTICAS -->
+                        <HBox spacing="20.0">
+                            <children>
+
+                                <!-- PUNTOS -->
+                                <VBox prefWidth="200.0" spacing="5.0" styleClass="tarjeta">
+                                    <padding>
+                                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                    </padding>
+                                    <Label text="PUNTOS" styleClass="label-subtitulo" />
+                                    <Label fx:id="labelPuntos" text="0" styleClass="label-titulo" style="-fx-font-size: 32px;" />
+                                </VBox>
+
+                                <!-- NIVEL -->
+                                <VBox prefWidth="200.0" spacing="5.0" styleClass="tarjeta">
+                                    <padding>
+                                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                    </padding>
+                                    <Label text="NIVEL" styleClass="label-subtitulo" />
+                                    <Label fx:id="labelNivel" text="1" styleClass="label-titulo" style="-fx-font-size: 32px;" />
+                                </VBox>
+
+                                <!-- RETOS COMPLETADOS -->
+                                <VBox prefWidth="200.0" spacing="5.0" styleClass="tarjeta">
+                                    <padding>
+                                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                    </padding>
+                                    <Label text="RETOS COMPLETADOS" styleClass="label-subtitulo" />
+                                    <Label fx:id="labelRetosCompletados" text="0" styleClass="label-titulo" style="-fx-font-size: 32px;" />
+                                </VBox>
+
+                                <!-- RETOS TOTALES -->
+                                <VBox prefWidth="200.0" spacing="5.0" styleClass="tarjeta">
+                                    <padding>
+                                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                    </padding>
+                                    <Label text="RETOS TOTALES" styleClass="label-subtitulo" />
+                                    <Label fx:id="labelRetosTotales" text="0" styleClass="label-titulo" style="-fx-font-size: 32px;" />
+                                </VBox>
+
+                            </children>
+                        </HBox>
+
+                        <Separator styleClass="separator" />
+
+                        <!-- RETOS COMPLETADOS -->
+                        <Label text="Retos completados" styleClass="label-titulo" />
+
+                        <!-- LISTA DINÁMICA -->
+                        <VBox fx:id="listaRetosCompletados" spacing="15.0" style="-fx-background-color: #221e1e;" />
+
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
