@@ -45,6 +45,9 @@ public class HttpClient {
         Request request = builder.build();
 
         try (Response response = client.newCall(request).execute()) {
+            if (response.code() == 400) {
+                return null;
+            }
             if (!response.isSuccessful()) throw new IOException("Error en la petición: " + response.code());
             return response.body() != null ? response.body().string() : null;
         }
@@ -63,6 +66,9 @@ public class HttpClient {
         Request request = builder.build();
 
         try (Response response = client.newCall(request).execute()) {
+            if (response.code() == 400) {
+                return null;
+            }
             if (!response.isSuccessful()) throw new IOException("Error en la petición: " + response.code());
             return response.body() != null ? response.body().string() : null;
         }

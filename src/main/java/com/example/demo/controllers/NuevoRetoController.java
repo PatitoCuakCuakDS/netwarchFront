@@ -1,8 +1,10 @@
 package com.example.demo.controllers;
 
+import com.example.demo.models.Reto;
 import com.example.demo.utils.HttpClient;
 import com.example.demo.utils.SessionManager;
 import com.google.gson.JsonObject;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -26,6 +28,9 @@ public class NuevoRetoController {
     private final HttpClient httpClient = new HttpClient();
     private static final String BASE_URL = "http://localhost:8080/api";
 
+    // Si es null se crea, si tiene valor se edita
+    private Reto retoEditar = null;
+
     @FXML
     public void initialize() {
         comboTipo.getItems().addAll("SQLI", "XSS", "CSRF", "SESION");
@@ -33,6 +38,16 @@ public class NuevoRetoController {
 
         btnCancelar.setOnAction(e -> cerrarVentana());
         btnGuardar.setOnAction(e -> handleGuardar());
+    }
+
+    // Llamar desde AdminController para precargar datos al editar
+    public void setReto(Reto reto) {
+        this.retoEditar = reto;
+        inputTitulo.setText(reto.getTitulo());
+        inputDescripcion.setText(reto.getDescripcion());
+        comboTipo.setValue(reto.getTipo());
+        inputSolucion.setText(reto.getSolucion());
+        btnGuardar.setText("Actualizar");
     }
 
     private void handleGuardar() {
@@ -57,13 +72,18 @@ public class NuevoRetoController {
                 body.addProperty("solucion", solucion);
                 body.addProperty("activo", true);
 
-                httpClient.post(BASE_URL + "/retos", body.toString(), token);
+                if (retoEditar == null) {
+                    // Crear nuevo reto
+                    httpClient.post(BASE_URL + "/retos", body.toString(), token);
+                } else {
+                    // Editar reto existente
+                    httpClient.put(BASE_URL + "/retos/" + retoEditar.getId(), body.toString(), token);
+                }
 
-                javafx.application.Platform.runLater(this::cerrarVentana);
+                Platform.runLater(this::cerrarVentana);
 
             } catch (IOException e) {
-                javafx.application.Platform.runLater(() ->
-                        labelError.setText("Error al conectar con el servidor."));
+                Platform.runLater(() -> labelError.setText("Error al conectar con el servidor."));
             }
         }).start();
     }

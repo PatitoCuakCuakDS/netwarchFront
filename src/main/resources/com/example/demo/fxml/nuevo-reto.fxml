@@ -17,16 +17,16 @@
 
         <Label text="NUEVO RETO" style="-fx-text-fill: #00FF7F; -fx-font-size: 20px; -fx-font-weight: bold;" />
 
-        <Label text="Título" style="-fx-text-fill: #065F46; -fx-font-size: 13px;" />
+        <Label text="Título" style="-fx-text-fill: #00FF7F; -fx-font-size: 13px;" />
         <TextField fx:id="inputTitulo" promptText="Título del reto" style="-fx-background-color: #0A0A0A; -fx-border-color: #22D3EE; -fx-text-fill: #00FF7F; -fx-prompt-text-fill: #065F46;" prefHeight="35.0" />
 
-        <Label text="Descripción" style="-fx-text-fill: #065F46; -fx-font-size: 13px;" />
+        <Label text="Descripción" style="-fx-text-fill: #00FF7F; -fx-font-size: 13px;" />
         <TextArea fx:id="inputDescripcion" promptText="Descripción del reto" style="-fx-background-color: #0A0A0A; -fx-border-color: #22D3EE; -fx-text-fill: #00FF7F; -fx-prompt-text-fill: #065F46;" prefHeight="80.0" wrapText="true" />
 
-        <Label text="Tipo de vulnerabilidad" style="-fx-text-fill: #065F46; -fx-font-size: 13px;" />
+        <Label text="Tipo de vulnerabilidad" style="-fx-text-fill: #00FF7F; -fx-font-size: 13px;" />
         <ComboBox fx:id="comboTipo" prefWidth="200.0" style="-fx-background-color: #0A0A0A; -fx-border-color: #22D3EE; -fx-text-fill: #00FF7F;" />
 
-        <Label text="Solución esperada (payload)" style="-fx-text-fill: #065F46; -fx-font-size: 13px;" />
+        <Label text="Solución esperada (payload)" style="-fx-text-fill: #00FF7F; -fx-font-size: 13px;" />
         <TextField fx:id="inputSolucion" promptText="Payload o condición que valida el reto" style="-fx-background-color: #0A0A0A; -fx-border-color: #22D3EE; -fx-text-fill: #00FF7F; -fx-prompt-text-fill: #065F46;" prefHeight="35.0" />
 
         <Label fx:id="labelError" text="" style="-fx-text-fill: #EF4444; -fx-font-size: 13px;" />

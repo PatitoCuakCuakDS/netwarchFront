@@ -40,6 +40,10 @@ public class RetoService {
         String token = SessionManager.getInstance().getToken();
         JsonObject body = new JsonObject();
         body.addProperty("payload", payload);
+        if (SessionManager.getInstance().getUsuario() != null) {
+            body.addProperty("usuarioId", SessionManager.getInstance().getUsuario().getId());
+        }
+
         String response = httpClient.post(BASE_URL + "/retos/" + retoId + "/validar", body.toString(), token);
         JsonObject jsonResponse = gson.fromJson(response, JsonObject.class);
         return jsonResponse.has("valido") && jsonResponse.get("valido").getAsBoolean();

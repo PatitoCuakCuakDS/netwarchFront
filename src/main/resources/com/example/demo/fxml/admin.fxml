@@ -14,7 +14,7 @@
 
 <BorderPane prefHeight="650.0" prefWidth="950.0" style="-fx-background-color: #221e1e;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.controllers.AdminController">
 
-    <!-- BARRA SUPERIOR -->
+    <!-- BARRA DE ARRIBA -->
     <top>
         <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="30.0" styleClass="navbar">
             <padding>
@@ -38,7 +38,7 @@
     <center>
         <BorderPane style="-fx-background-color: #221e1e;">
 
-            <!-- PANEL LATERAL -->
+            <!-- PANEL DEL LADO -->
             <left>
                 <VBox prefWidth="200.0" spacing="15.0" style="-fx-background-color: #2D3748;">
                     <padding>
@@ -47,10 +47,10 @@
                     <children>
                         <Label text="PANEL ADMIN" styleClass="label-subtitulo" />
                         <Separator styleClass="separator" />
-                        <Button fx:id="btnVerRetos" mnemonicParsing="false" prefWidth="170.0" prefHeight="40.0" text="⚔  Gestionar retos" styleClass="btn-primario" />
-                        <Button fx:id="btnVerEstadisticas" mnemonicParsing="false" prefWidth="170.0" prefHeight="40.0" text="📊  Estadísticas" styleClass="btn-secundario" />
+                        <Button fx:id="btnGestionarUsuarios" mnemonicParsing="false" prefWidth="170.0" prefHeight="40.0" text="👤  Gestionar usuarios" styleClass="btn-secundario" />
                         <VBox VBox.vgrow="ALWAYS" />
                         <Button fx:id="btnNuevoReto" mnemonicParsing="false" prefWidth="170.0" prefHeight="40.0" text="＋  Nuevo reto" styleClass="btn-exito" />
+                        <Button fx:id="btnNuevaExplicacion" mnemonicParsing="false" prefWidth="170.0" prefHeight="40.0" text="＋  Nueva explicación" styleClass="btn-primario" />
                     </children>
                 </VBox>
             </left>
@@ -65,7 +65,7 @@
                             </padding>
                             <children>
 
-                                <!-- ESTADÍSTICAS GLOBALES -->
+                                <!-- ESTADISTICAS GLOBALES -->
                                 <Label text="Estadísticas globales" styleClass="label-titulo" />
 
                                 <HBox spacing="20.0">

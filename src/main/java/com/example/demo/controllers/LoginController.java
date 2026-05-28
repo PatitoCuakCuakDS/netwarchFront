@@ -19,6 +19,7 @@ public class LoginController {
     @FXML private PasswordField inputPassword;
     @FXML private Button btnLogin;
     @FXML private Button btnRegistro;
+    @FXML private Label labelError;
 
     private final AuthService authService = new AuthService();
 
@@ -37,7 +38,6 @@ public class LoginController {
             return;
         }
 
-        //llamada en hili para no pillar la pantalla
         new Thread(() -> {
             try {
                 boolean exito = authService.login(email, password);
@@ -74,7 +74,7 @@ public class LoginController {
     }
 
     private void mostrarError(String mensaje) {
-        System.out.println("Error: " + mensaje);
-        // TODO: mostrar alerta visual en la pantalla
+        labelError.setText(mensaje);
+        labelError.setVisible(true);
     }
 }

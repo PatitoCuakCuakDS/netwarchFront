@@ -16,16 +16,16 @@
 
         <Label text="NUEVA EXPLICACIÓN" style="-fx-text-fill: #00FF7F; -fx-font-size: 20px; -fx-font-weight: bold;" />
 
-        <Label text="Título" style="-fx-text-fill: #065F46; -fx-font-size: 13px;" />
+        <Label text="Título" style="-fx-text-fill: #00FF7F; -fx-font-size: 13px;" />
         <TextField fx:id="inputTitulo" promptText="Título del término" style="-fx-background-color: #0A0A0A; -fx-border-color: #22D3EE; -fx-text-fill: #00FF7F; -fx-prompt-text-fill: #065F46;" prefHeight="35.0" />
 
-        <Label text="¿Qué es?" style="-fx-text-fill: #065F46; -fx-font-size: 13px;" />
+        <Label text="¿Qué es?" style="-fx-text-fill: #00FF7F; -fx-font-size: 13px;" />
         <TextArea fx:id="inputDefinicion" promptText="Definición del término" style="-fx-background-color: #0A0A0A; -fx-border-color: #22D3EE; -fx-text-fill: #00FF7F; -fx-prompt-text-fill: #065F46;" prefHeight="80.0" wrapText="true" />
 
-        <Label text="¿Cómo funciona?" style="-fx-text-fill: #065F46; -fx-font-size: 13px;" />
+        <Label text="¿Cómo funciona?" style="-fx-text-fill: #00FF7F; -fx-font-size: 13px;" />
         <TextArea fx:id="inputComoFunciona" promptText="Explicación de cómo funciona" style="-fx-background-color: #0A0A0A; -fx-border-color: #22D3EE; -fx-text-fill: #00FF7F; -fx-prompt-text-fill: #065F46;" prefHeight="80.0" wrapText="true" />
 
-        <Label text="¿Cómo prevenirlo?" style="-fx-text-fill: #065F46; -fx-font-size: 13px;" />
+        <Label text="¿Cómo prevenirlo?" style="-fx-text-fill: #00FF7F; -fx-font-size: 13px;" />
         <TextArea fx:id="inputComoPrevenirlo" promptText="Cómo prevenir este tipo de ataque" style="-fx-background-color: #0A0A0A; -fx-border-color: #22D3EE; -fx-text-fill: #00FF7F; -fx-prompt-text-fill: #065F46;" prefHeight="80.0" wrapText="true" />
 
         <Label fx:id="labelError" text="" style="-fx-text-fill: #EF4444; -fx-font-size: 13px;" />

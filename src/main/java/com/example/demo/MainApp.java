@@ -15,8 +15,10 @@ public class MainApp extends Application {
     public void start(Stage stage) throws IOException {
         stageActual = stage;
         stage.setTitle("NetWatch");
-        stage.setResizable(false);
-        cargarVista("fxml/login.fxml", 600, 400);
+        stage.setResizable(true);
+        stage.setMinWidth(700);
+        stage.setMinHeight(500);
+        cargarVista("fxml/login.fxml", 700, 500);
         stage.show();
     }
 
@@ -24,8 +26,28 @@ public class MainApp extends Application {
         FXMLLoader loader = new FXMLLoader(
                 MainApp.class.getResource("/com/example/demo/" + ruta)
         );
-        Scene scene = new Scene(loader.load(), ancho, alto);
+
+        double anchoActual = stageActual.getWidth();
+        double altoActual = stageActual.getHeight();
+
+        Scene scene = new Scene(loader.load());
         stageActual.setScene(scene);
+
+        if (ruta.contains("login") || ruta.contains("register")) {
+            stageActual.setMinWidth(700);
+            stageActual.setMinHeight(500);
+        } else {
+            stageActual.setMinWidth(1000);
+            stageActual.setMinHeight(700);
+        }
+
+        if (anchoActual > 0 && altoActual > 0) {
+            stageActual.setWidth(anchoActual);
+            stageActual.setHeight(altoActual);
+        } else {
+            stageActual.setWidth(ancho);
+            stageActual.setHeight(alto);
+        }
     }
 
     public static Stage getStage() {
